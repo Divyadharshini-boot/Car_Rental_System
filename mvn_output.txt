@@ -1,0 +1,701 @@
+﻿mvn.cmd : WARNING: A 
+restricted method in 
+java.lang.System has 
+been called
+At line:1 char:54
++ ... dk-25.0.2"; & "$e
+nv:USERPROFILE\apache-m
+aven\apache-maven-3.9.9
+\bin\m ...
++                 ~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (WARNING: A re   
+ st...has been call    
+ed:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+WARNING: 
+java.lang.System::load 
+has been called by org.
+fusesource.jansi.intern
+al.JansiLoader in an 
+unnamed module (file:/C
+:/Users/divya/apache-ma
+ven/apache-maven-3.9.9/
+lib/jansi-2.4.1.jar)
+WARNING: Use --enable-n
+ative-access=ALL-UNNAME
+D to avoid a warning 
+for callers in this 
+module
+WARNING: Restricted 
+methods will be 
+blocked in a future 
+release unless native 
+access is enabled
+
+WARNING: A terminally 
+deprecated method in 
+sun.misc.Unsafe has 
+been called
+WARNING: sun.misc.Unsaf
+e::objectFieldOffset 
+has been called by com.
+google.common.util.conc
+urrent.AbstractFuture$U
+nsafeAtomicHelper (file
+:/C:/Users/divya/apache
+-maven/apache-maven-3.9
+.9/lib/guava-33.2.1-jre
+.jar)
+WARNING: Please 
+consider reporting 
+this to the 
+maintainers of class co
+m.google.common.util.co
+ncurrent.AbstractFuture
+$UnsafeAtomicHelper
+WARNING: sun.misc.Unsaf
+e::objectFieldOffset 
+will be removed in a 
+future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< com.carrental:car-rental-backend >------------------
+[INFO] Building car-rental-backend 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ car-rental-backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ car-rental-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 31 source files with javac [debug parameters release 21] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/CustomUserDetailsService.java:[24,21] cannot find symbol
+  symbol:   method getEmail()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/CustomUserDetailsService.java:[25,21] cannot find symbol
+  symbol:   method getPassword()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/CustomUserDetailsService.java:[26,84] cannot find symbol
+  symbol:   method getRole()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[31,30] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[44,33] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[58,24] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[66,24] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[74,24] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[82,24] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[90,24] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[98,24] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[106,24] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[114,24] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[122,24] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[130,24] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[34,49] cannot find symbol
+  symbol:   method getEmail()
+  location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[38,25] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[39,30] cannot find symbol
+  symbol:   method getName()
+  location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[40,31] cannot find symbol
+  symbol:   method getEmail()
+  location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[41,31] cannot find symbol
+  symbol:   method getPhone()
+  location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[42,57] cannot find symbol
+  symbol:   method getPassword()
+  location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[48,77] cannot find symbol
+  symbol:   method getEmail()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[49,63] cannot find symbol
+  symbol:   method getRole()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[49,86] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[51,28] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.dto.AuthResponse
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[53,28] cannot find symbol
+  symbol:   method getEmail()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[54,27] cannot find symbol
+  symbol:   method getName()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[55,27] cannot find symbol
+  symbol:   method getRole()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[56,29] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[62,64] cannot find symbol
+  symbol:   method getEmail()
+  location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[62,84] cannot find symbol
+  symbol:   method getPassword()
+  location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[65,55] cannot find symbol
+  symbol:   method getEmail()
+  location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[68,77] cannot find symbol
+  symbol:   method getEmail()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[69,63] cannot find symbol
+  symbol:   method getRole()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[69,86] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[71,28] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.dto.AuthResponse
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[73,28] cannot find symbol
+  symbol:   method getEmail()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[74,27] cannot find symbol
+  symbol:   method getName()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[75,27] cannot find symbol
+  symbol:   method getRole()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[76,29] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[40,50] cannot find symbol
+  symbol:   method getVehicleId()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[40,70] cannot find symbol
+  symbol:   method getPickupDate()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[40,91] cannot find symbol
+  symbol:   method getDropDate()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[44,52] cannot find symbol
+  symbol:   method getCustomerId()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[47,57] cannot find symbol
+  symbol:   method getVehicleId()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[51,48] cannot find symbol
+  symbol:   method getPickupDate()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[51,69] cannot find symbol
+  symbol:   method getDropDate()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[56,58] cannot find symbol
+  symbol:   method getPricePerDay()
+  location: variable vehicle of type com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[60,34] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[63,32] cannot find symbol
+  symbol:   method getPickupDate()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[64,30] cannot find symbol
+  symbol:   method getDropDate()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[66,31] cannot find symbol
+  symbol:   method isInsurance()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[67,25] cannot find symbol
+  symbol:   method isGps()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[68,31] cannot find symbol
+  symbol:   method isChildSeat()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[97,16] cannot find symbol
+  symbol:   method isInsurance()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[98,16] cannot find symbol
+  symbol:   method isGps()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[99,16] cannot find symbol
+  symbol:   method isChildSeat()
+  location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[126,20] cannot find symbol
+  symbol:   method getBookingStatus()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[130,16] cannot find symbol
+  symbol:   method setBookingStatus(com.carrental.model.Booking.BookingStatus)
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[140,16] cannot find symbol
+  symbol:   method setBookingStatus(com.carrental.model.Booking.BookingStatus)
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[153,58] cannot find symbol
+  symbol:   method getPricePerDay()
+  location: variable vehicle of type com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[155,40] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[163,26] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[164,35] cannot find symbol
+  symbol:   method getBookingId()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[165,36] cannot find symbol
+  symbol:   method getCustomer()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[166,38] cannot find symbol
+  symbol:   method getCustomer()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[167,39] cannot find symbol
+  symbol:   method getCustomer()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[168,35] cannot find symbol
+  symbol:   method getVehicle()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[169,38] cannot find symbol
+  symbol:   method getVehicle()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[170,38] cannot find symbol
+  symbol:   method getVehicle()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[171,36] cannot find symbol
+  symbol:   method getPickupDate()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[172,34] cannot find symbol
+  symbol:   method getDropDate()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[173,36] cannot find symbol
+  symbol:   method getTotalPrice()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[174,39] cannot find symbol
+  symbol:   method getBookingStatus()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[175,35] cannot find symbol
+  symbol:   method isInsurance()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[176,29] cannot find symbol
+  symbol:   method isGps()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[177,35] cannot find symbol
+  symbol:   method isChildSeat()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[178,43] cannot find symbol
+  symbol:   method getAdditionalCharges()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[179,35] cannot find symbol
+  symbol:   method getCreatedAt()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[179,68] cannot find symbol
+  symbol:   method getCreatedAt()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/controller/CustomerController.java:[23,31] cannot find symbol
+  symbol:   method getRole()
+  location: variable u of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/controller/CustomerController.java:[32,31] cannot find symbol
+  symbol:   method getRole()
+  location: variable u of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/controller/CustomerController.java:[39,35] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/controller/CustomerController.java:[40,29] cannot find symbol
+  symbol:   method getName()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/controller/CustomerController.java:[41,30] cannot find symbol
+  symbol:   method getEmail()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/controller/CustomerController.java:[42,30] cannot find symbol
+  symbol:   method getPhone()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/controller/CustomerController.java:[42,56] cannot find symbol
+  symbol:   method getPhone()
+  location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/DashboardService.java:[42,30] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.dto.DashboardStats
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[26,57] cannot find symbol
+  symbol:   method getBookingId()
+  location: variable dto of type com.carrental.dto.PaymentDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[30,57] cannot find symbol
+  symbol:   method getBookingId()
+  location: variable dto of type com.carrental.dto.PaymentDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[34,34] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.model.Payment
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[36,32] cannot find symbol
+  symbol:   method getTotalPrice()
+  location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[37,65] cannot find symbol
+  symbol:   method getPaymentMethod()
+  location: variable dto of type com.carrental.dto.PaymentDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[58,26] cannot find symbol
+  symbol:   method builder()
+  location: class com.carrental.dto.PaymentDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[59,35] cannot find symbol
+  symbol:   method getPaymentId()
+  location: variable payment of type com.carrental.model.Payment
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[60,35] cannot find symbol
+  symbol:   method getBooking()
+  location: variable payment of type com.carrental.model.Payment
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[61,32] cannot find symbol
+  symbol:   method getAmount()
+  location: variable payment of type com.carrental.model.Payment
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[62,39] cannot find symbol
+  symbol:   method getPaymentMethod()
+  location: variable payment of type com.carrental.model.Payment
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[63,39] cannot find symbol
+  symbol:   method getPaymentStatus()
+  location: variable payment of type com.carrental.model.Payment
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[64,37] cannot find symbol
+  symbol:   method getPaymentDate()
+  location: variable payment of type com.carrental.model.Payment
+[INFO] 100 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.470 s
+[INFO] Finished at: 2026-03-10T15:15:34+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project car-rental-backend: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/CustomUserDetailsService.java:[24,21] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/CustomUserDetailsService.java:[25,21] cannot find symbol
+[ERROR]   symbol:   method getPassword()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/CustomUserDetailsService.java:[26,84] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[31,30] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[44,33] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[58,24] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[66,24] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[74,24] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[82,24] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[90,24] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[98,24] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[106,24] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[114,24] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[122,24] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/config/DataInitializer.java:[130,24] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[34,49] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[38,25] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[39,30] cannot find symbol
+[ERROR]   symbol:   method getName()
+[ERROR]   location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[40,31] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[41,31] cannot find symbol
+[ERROR]   symbol:   method getPhone()
+[ERROR]   location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[42,57] cannot find symbol
+[ERROR]   symbol:   method getPassword()
+[ERROR]   location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[48,77] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[49,63] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[49,86] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[51,28] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.dto.AuthResponse
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[53,28] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[54,27] cannot find symbol
+[ERROR]   symbol:   method getName()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[55,27] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[56,29] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[62,64] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[62,84] cannot find symbol
+[ERROR]   symbol:   method getPassword()
+[ERROR]   location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[65,55] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable request of type com.carrental.dto.AuthRequest
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[68,77] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[69,63] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[69,86] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[71,28] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.dto.AuthResponse
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[73,28] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[74,27] cannot find symbol
+[ERROR]   symbol:   method getName()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[75,27] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/AuthService.java:[76,29] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[40,50] cannot find symbol
+[ERROR]   symbol:   method getVehicleId()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[40,70] cannot find symbol
+[ERROR]   symbol:   method getPickupDate()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[40,91] cannot find symbol
+[ERROR]   symbol:   method getDropDate()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[44,52] cannot find symbol
+[ERROR]   symbol:   method getCustomerId()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[47,57] cannot find symbol
+[ERROR]   symbol:   method getVehicleId()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[51,48] cannot find symbol
+[ERROR]   symbol:   method getPickupDate()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[51,69] cannot find symbol
+[ERROR]   symbol:   method getDropDate()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[56,58] cannot find symbol
+[ERROR]   symbol:   method getPricePerDay()
+[ERROR]   location: variable vehicle of type com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[60,34] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[63,32] cannot find symbol
+[ERROR]   symbol:   method getPickupDate()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[64,30] cannot find symbol
+[ERROR]   symbol:   method getDropDate()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[66,31] cannot find symbol
+[ERROR]   symbol:   method isInsurance()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[67,25] cannot find symbol
+[ERROR]   symbol:   method isGps()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[68,31] cannot find symbol
+[ERROR]   symbol:   method isChildSeat()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[97,16] cannot find symbol
+[ERROR]   symbol:   method isInsurance()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[98,16] cannot find symbol
+[ERROR]   symbol:   method isGps()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[99,16] cannot find symbol
+[ERROR]   symbol:   method isChildSeat()
+[ERROR]   location: variable dto of type com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[126,20] cannot find symbol
+[ERROR]   symbol:   method getBookingStatus()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[130,16] cannot find symbol
+[ERROR]   symbol:   method setBookingStatus(com.carrental.model.Booking.BookingStatus)
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[140,16] cannot find symbol
+[ERROR]   symbol:   method setBookingStatus(com.carrental.model.Booking.BookingStatus)
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[153,58] cannot find symbol
+[ERROR]   symbol:   method getPricePerDay()
+[ERROR]   location: variable vehicle of type com.carrental.model.Vehicle
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[155,40] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[163,26] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.dto.BookingDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[164,35] cannot find symbol
+[ERROR]   symbol:   method getBookingId()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[165,36] cannot find symbol
+[ERROR]   symbol:   method getCustomer()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[166,38] cannot find symbol
+[ERROR]   symbol:   method getCustomer()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[167,39] cannot find symbol
+[ERROR]   symbol:   method getCustomer()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[168,35] cannot find symbol
+[ERROR]   symbol:   method getVehicle()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[169,38] cannot find symbol
+[ERROR]   symbol:   method getVehicle()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[170,38] cannot find symbol
+[ERROR]   symbol:   method getVehicle()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[171,36] cannot find symbol
+[ERROR]   symbol:   method getPickupDate()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[172,34] cannot find symbol
+[ERROR]   symbol:   method getDropDate()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[173,36] cannot find symbol
+[ERROR]   symbol:   method getTotalPrice()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[174,39] cannot find symbol
+[ERROR]   symbol:   method getBookingStatus()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[175,35] cannot find symbol
+[ERROR]   symbol:   method isInsurance()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[176,29] cannot find symbol
+[ERROR]   symbol:   method isGps()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[177,35] cannot find symbol
+[ERROR]   symbol:   method isChildSeat()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[178,43] cannot find symbol
+[ERROR]   symbol:   method getAdditionalCharges()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[179,35] cannot find symbol
+[ERROR]   symbol:   method getCreatedAt()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/BookingService.java:[179,68] cannot find symbol
+[ERROR]   symbol:   method getCreatedAt()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/controller/CustomerController.java:[23,31] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable u of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/controller/CustomerController.java:[32,31] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable u of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/controller/CustomerController.java:[39,35] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/controller/CustomerController.java:[40,29] cannot find symbol
+[ERROR]   symbol:   method getName()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/controller/CustomerController.java:[41,30] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/controller/CustomerController.java:[42,30] cannot find symbol
+[ERROR]   symbol:   method getPhone()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/controller/CustomerController.java:[42,56] cannot find symbol
+[ERROR]   symbol:   method getPhone()
+[ERROR]   location: variable user of type com.carrental.model.User
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/DashboardService.java:[42,30] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.dto.DashboardStats
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[26,57] cannot find symbol
+[ERROR]   symbol:   method getBookingId()
+[ERROR]   location: variable dto of type com.carrental.dto.PaymentDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[30,57] cannot find symbol
+[ERROR]   symbol:   method getBookingId()
+[ERROR]   location: variable dto of type com.carrental.dto.PaymentDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[34,34] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.model.Payment
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[36,32] cannot find symbol
+[ERROR]   symbol:   method getTotalPrice()
+[ERROR]   location: variable booking of type com.carrental.model.Booking
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[37,65] cannot find symbol
+[ERROR]   symbol:   method getPaymentMethod()
+[ERROR]   location: variable dto of type com.carrental.dto.PaymentDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[58,26] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.carrental.dto.PaymentDto
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[59,35] cannot find symbol
+[ERROR]   symbol:   method getPaymentId()
+[ERROR]   location: variable payment of type com.carrental.model.Payment
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[60,35] cannot find symbol
+[ERROR]   symbol:   method getBooking()
+[ERROR]   location: variable payment of type com.carrental.model.Payment
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[61,32] cannot find symbol
+[ERROR]   symbol:   method getAmount()
+[ERROR]   location: variable payment of type com.carrental.model.Payment
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[62,39] cannot find symbol
+[ERROR]   symbol:   method getPaymentMethod()
+[ERROR]   location: variable payment of type com.carrental.model.Payment
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[63,39] cannot find symbol
+[ERROR]   symbol:   method getPaymentStatus()
+[ERROR]   location: variable payment of type com.carrental.model.Payment
+[ERROR] /C:/Users/divya/Downloads/Car_rental_system/car-rental-backend/src/main/java/com/carrental/service/PaymentService.java:[64,37] cannot find symbol
+[ERROR]   symbol:   method getPaymentDate()
+[ERROR]   location: variable payment of type com.carrental.model.Payment
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -30,6 +30,10 @@ const BookingPage = () => {
   const [error, setError] = useState('');
   const [showSuccess, setShowSuccess] = useState(false);
   
+  // UPI Payment Modal
+  const [showUPIModal, setShowUPIModal] = useState(false);
+  const [upiId, setUpiId] = useState('');
+  
   useEffect(() => {
     vehicleService.getById(vehicleId)
       .then(res => setVehicle(res.data))
@@ -80,6 +84,18 @@ const BookingPage = () => {
 
   const finalPrice = totalPrice;
 
+  const handleProceedClick = () => {
+    if (!pickupDate || !dropDate) {
+      setError('Please select both pickup and drop-off dates.');
+      return;
+    }
+    if (paymentMethod === 'CREDIT_CARD' || paymentMethod === 'DEBIT_CARD') {
+      setShowUPIModal(true);
+    } else {
+      handleBooking();
+    }
+  };
+
   const handleBooking = async () => {
     if (!pickupDate || !dropDate) {
       setError('Please select both pickup and drop-off dates.');
@@ -104,8 +120,9 @@ const BookingPage = () => {
         paymentMethod: paymentMethod,
       });
       
+      setShowUPIModal(false);
       setShowSuccess(true);
-      setTimeout(() => navigate('/dashboard'), 3000);
+      setTimeout(() => navigate('/dashboard', { state: { activeTab: 'bookings' } }), 3000);
     } catch (err) {
       setError(err.response?.data?.error || 'Booking failed. Please try again.');
     } finally {
@@ -134,7 +151,7 @@ const BookingPage = () => {
           <div className="w-24 h-24 bg-emerald-100 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-[0_0_40px_rgba(16,185,129,0.2)]">
             <span className="text-5xl">✓</span>
           </div>
-          <h2 className="text-3xl font-extrabold text-gray-900 mb-4 tracking-tight">Booking Confirmed!</h2>
+          <h2 className="text-3xl font-extrabold text-gray-900 mb-4 tracking-tight">Paid Successfully!</h2>
           <p className="text-gray-500 font-medium mb-6">Your payment is successful and the vehicle is securely reserved.</p>
           <div className="inline-flex items-center justify-center p-3 px-6 bg-gray-100 rounded-full">
             <div className="w-4 h-4 rounded-full border-2 border-primary-500 border-t-transparent animate-spin mr-3"></div>
@@ -305,14 +322,79 @@ const BookingPage = () => {
 
         {/* 5. Proceed to Pay Button */}
         <button 
-          onClick={handleBooking}
+          onClick={handleProceedClick}
           disabled={submitting || totalPrice === 0 || !pickupDate || !dropDate}
-          className="w-full bg-primary-500 hover:bg-primary-600 text-white font-bold py-4 rounded-xl text-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+          className="w-full bg-primary-500 hover:bg-primary-600 text-gray-900 font-bold py-4 rounded-xl text-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
         >
-          {submitting ? 'Processing...' : `Proceed to pay (₹${finalPrice.toLocaleString('en-IN')})`}
+          {submitting && paymentMethod === 'CASH' ? 'Processing...' : `Proceed to pay (₹${finalPrice.toLocaleString('en-IN')})`}
         </button>
 
       </div>
+
+      {/* UPI Payment Modal */}
+      {showUPIModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fade-in">
+          <div className="bg-white rounded-[2rem] shadow-2xl p-8 max-w-md w-full relative">
+            <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 bg-primary-500 rounded-full border-4 border-white flex items-center justify-center shadow-lg">
+              <span className="text-3xl">📱</span>
+            </div>
+            
+            <div className="text-center mt-6 mb-8">
+              <h3 className="text-2xl font-black text-gray-900 mb-2">Complete Payment</h3>
+              <p className="text-sm font-medium text-gray-500">Please enter your UPI ID to process the transaction securely.</p>
+            </div>
+
+            <div className="bg-gray-50 border border-gray-100 rounded-2xl p-5 mb-6 text-center">
+              <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Total Amount</p>
+              <p className="text-4xl font-black text-gray-900">₹{finalPrice.toLocaleString('en-IN')}</p>
+            </div>
+
+            <div className="mb-8">
+              <label className="block text-sm font-bold text-gray-700 mb-2">UPI ID</label>
+              <div className="relative">
+                <input 
+                  type="text" 
+                  value={upiId} 
+                  onChange={e => setUpiId(e.target.value)} 
+                  placeholder="username@bank" 
+                  className="w-full pl-12 pr-4 py-4 rounded-xl border-2 border-gray-200 text-gray-900 font-bold focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all placeholder:font-normal"
+                />
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl opacity-50">🔒</span>
+              </div>
+              {error && <p className="text-red-500 text-xs font-bold mt-2 text-center">{error}</p>}
+            </div>
+
+            <div className="flex gap-4">
+              <button 
+                onClick={() => setShowUPIModal(false)} 
+                disabled={submitting}
+                className="flex-1 py-4 text-sm font-bold text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button 
+                onClick={handleBooking} 
+                disabled={submitting || !upiId.trim() || !upiId.includes('@')} 
+                className="flex-1 py-4 text-sm font-black text-gray-900 bg-primary-500 hover:bg-primary-600 rounded-xl shadow-[0_8px_20px_rgba(196,214,0,0.3)] transition-all transform hover:-translate-y-1 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none flex justify-center items-center gap-2"
+              >
+                {submitting ? (
+                  <>
+                    <div className="w-4 h-4 rounded-full border-2 border-gray-900 border-t-transparent animate-spin"></div>
+                    Processing
+                  </>
+                ) : (
+                  <>Pay Now</>
+                )}
+              </button>
+            </div>
+            
+            <p className="text-center text-[10px] text-gray-400 mt-6 font-medium uppercase tracking-widest flex items-center justify-center gap-1">
+              <span>🛡️</span> Secured by 256-bit encryption
+            </p>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 };

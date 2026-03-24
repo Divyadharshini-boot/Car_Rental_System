@@ -57,6 +57,6 @@ public class Booking {
     }
 
     public enum BookingStatus {
-        BOOKED, CANCELLED, COMPLETED
+        BOOKED, ACTIVE, CANCELLED, COMPLETED
     }
 }

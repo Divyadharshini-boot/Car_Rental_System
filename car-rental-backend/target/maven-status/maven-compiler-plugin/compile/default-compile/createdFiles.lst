@@ -1,8 +1,7 @@
 com\carrental\dto\ReportDto.class
-com\carrental\service\DashboardService.class
+com\carrental\repository\NotificationRepository.class
 com\carrental\dto\VehicleDto$VehicleDtoBuilder.class
 com\carrental\dto\BookingDto.class
-com\carrental\controller\DashboardController.class
 com\carrental\dto\ProfileUpdateRequest.class
 com\carrental\model\PromoCode$PromoCodeBuilder.class
 com\carrental\model\Payment$PaymentMethod.class
@@ -17,6 +16,7 @@ com\carrental\model\Payment$PaymentBuilder.class
 com\carrental\model\User.class
 com\carrental\model\User$UserBuilder.class
 com\carrental\config\CustomUserDetailsService.class
+com\carrental\model\Notification.class
 com\carrental\model\Payment.class
 com\carrental\CarRentalApplication.class
 com\carrental\controller\ReportController.class
@@ -27,6 +27,7 @@ com\carrental\model\Booking$BookingStatus.class
 com\carrental\repository\VehicleRepository.class
 com\carrental\dto\MaintenanceDto.class
 com\carrental\controller\AuthController.class
+com\carrental\controller\NotificationController.class
 com\carrental\model\PromoCode$DiscountType.class
 com\carrental\dto\PromoCodeDto.class
 com\carrental\repository\UserRepository.class
@@ -45,12 +46,14 @@ com\carrental\model\Booking$BookingBuilder.class
 com\carrental\dto\ReportDto$ReportDtoBuilder.class
 com\carrental\service\MaintenanceService.class
 com\carrental\model\User$Role.class
+com\carrental\model\Notification$NotificationBuilder.class
 com\carrental\service\PromoCodeService.class
 com\carrental\model\Vehicle$VehicleBuilder.class
 com\carrental\repository\BookingRepository.class
 com\carrental\dto\AuthResponse.class
 com\carrental\model\Booking.class
 com\carrental\dto\PaymentDto.class
+com\carrental\model\Notification$NotificationType.class
 com\carrental\repository\PaymentRepository.class
 com\carrental\service\BookingService.class
 com\carrental\dto\VehicleDto.class

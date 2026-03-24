@@ -31,13 +31,26 @@ public class PaymentService {
             throw new RuntimeException("Payment already exists for this booking");
         }
 
+        Payment.PaymentStatus status = dto.getPaymentMethod().equals("CASH") ? 
+            Payment.PaymentStatus.PENDING : Payment.PaymentStatus.COMPLETED;
+
         Payment payment = Payment.builder()
                 .booking(booking)
                 .amount(booking.getTotalPrice())
                 .paymentMethod(Payment.PaymentMethod.valueOf(dto.getPaymentMethod()))
-                .paymentStatus(Payment.PaymentStatus.COMPLETED)
+                .paymentStatus(status)
                 .build();
 
+        payment = paymentRepository.save(payment);
+        return toDto(payment);
+    }
+
+    @Transactional
+    public PaymentDto completePayment(Long paymentId) {
+        Payment payment = paymentRepository.findById(paymentId)
+                .orElseThrow(() -> new RuntimeException("Payment not found"));
+        
+        payment.setPaymentStatus(Payment.PaymentStatus.COMPLETED);
         payment = paymentRepository.save(payment);
         return toDto(payment);
     }

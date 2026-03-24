@@ -10,5 +10,6 @@ import java.util.List;
 public interface NotificationRepository extends JpaRepository<Notification, Long> {
     List<Notification> findByIsReadFalseOrderByCreatedAtDesc();
     List<Notification> findByRelativeId(Long relativeId);
+    List<Notification> findByTypeAndRelativeId(Notification.NotificationType type, Long relativeId);
     boolean existsByTypeAndRelativeId(Notification.NotificationType type, Long relativeId);
 }

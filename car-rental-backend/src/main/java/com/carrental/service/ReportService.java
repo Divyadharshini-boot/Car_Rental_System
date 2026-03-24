@@ -49,18 +49,18 @@ public class ReportService {
         long availableVehicles = allVehicles.stream().filter(v -> v.getVehicleStatus() == Vehicle.VehicleStatus.AVAILABLE).count();
         long maintenanceVehicles = allVehicles.stream().filter(v -> v.getVehicleStatus() == Vehicle.VehicleStatus.MAINTENANCE).count();
 
-        // Revenue
-        BigDecimal totalRevenue = allBookings.stream()
-                .filter(b -> b.getBookingStatus() != Booking.BookingStatus.CANCELLED)
-                .map(Booking::getTotalPrice)
+        // Revenue based on completed payments
+        BigDecimal totalRevenue = allPayments.stream()
+                .filter(p -> p.getPaymentStatus() == Payment.PaymentStatus.COMPLETED)
+                .map(Payment::getAmount)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         // Current month revenue
         YearMonth currentMonth = YearMonth.now();
-        BigDecimal monthlyRevenue = allBookings.stream()
-                .filter(b -> b.getBookingStatus() != Booking.BookingStatus.CANCELLED)
-                .filter(b -> b.getCreatedAt() != null && YearMonth.from(b.getCreatedAt()).equals(currentMonth))
-                .map(Booking::getTotalPrice)
+        BigDecimal monthlyRevenue = allPayments.stream()
+                .filter(p -> p.getPaymentStatus() == Payment.PaymentStatus.COMPLETED)
+                .filter(p -> p.getPaymentDate() != null && YearMonth.from(p.getPaymentDate()).equals(currentMonth))
+                .map(Payment::getAmount)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         // Average booking value
@@ -81,10 +81,10 @@ public class ReportService {
             YearMonth month = YearMonth.now().minusMonths(i);
             String monthKey = month.atDay(1).format(monthFormatter);
 
-            BigDecimal monthRev = allBookings.stream()
-                    .filter(b -> b.getBookingStatus() != Booking.BookingStatus.CANCELLED)
-                    .filter(b -> b.getCreatedAt() != null && YearMonth.from(b.getCreatedAt()).equals(month))
-                    .map(Booking::getTotalPrice)
+            BigDecimal monthRev = allPayments.stream()
+                    .filter(p -> p.getPaymentStatus() == Payment.PaymentStatus.COMPLETED)
+                    .filter(p -> p.getPaymentDate() != null && YearMonth.from(p.getPaymentDate()).equals(month))
+                    .map(Payment::getAmount)
                     .reduce(BigDecimal.ZERO, BigDecimal::add);
             monthlyRevenueData.put(monthKey, monthRev);
 

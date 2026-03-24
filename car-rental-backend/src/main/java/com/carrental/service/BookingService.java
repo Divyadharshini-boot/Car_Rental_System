@@ -7,6 +7,7 @@ import com.carrental.model.Vehicle;
 import com.carrental.repository.BookingRepository;
 import com.carrental.repository.UserRepository;
 import com.carrental.repository.VehicleRepository;
+import com.carrental.repository.PaymentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,6 +37,9 @@ public class BookingService {
 
     @Autowired
     private PromoCodeService promoCodeService;
+
+    @Autowired
+    private PaymentRepository paymentRepository;
 
     @Transactional
     public BookingDto createBooking(BookingDto dto) {
@@ -153,6 +157,29 @@ public class BookingService {
         Vehicle vehicle = booking.getVehicle();
         vehicle.setVehicleStatus(Vehicle.VehicleStatus.AVAILABLE);
         vehicleRepository.save(vehicle);
+
+        // Revenue adjustment: Mark completed payments as REFUNDED
+        paymentRepository.findByBookingBookingId(id).ifPresent(payment -> {
+            if (payment.getPaymentStatus() == com.carrental.model.Payment.PaymentStatus.COMPLETED) {
+                payment.setPaymentStatus(com.carrental.model.Payment.PaymentStatus.REFUNDED);
+                paymentRepository.save(payment);
+            }
+        });
+        
+        return toDto(booking);
+    }
+
+    @Transactional
+    public BookingDto takeCar(Long id) {
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Booking not found"));
+
+        if (booking.getBookingStatus() != Booking.BookingStatus.BOOKED) {
+            throw new RuntimeException("Car can only be taken if booking is in BOOKED status");
+        }
+
+        booking.setBookingStatus(Booking.BookingStatus.ACTIVE);
+        booking = bookingRepository.save(booking);
         
         return toDto(booking);
     }
@@ -193,7 +220,7 @@ public class BookingService {
     public void deleteBooking(Long id) {
         Booking booking = bookingRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Booking not found"));
-        if (booking.getBookingStatus() == Booking.BookingStatus.BOOKED) {
+        if (booking.getBookingStatus() == Booking.BookingStatus.BOOKED || booking.getBookingStatus() == Booking.BookingStatus.ACTIVE) {
             Vehicle vehicle = booking.getVehicle();
             vehicle.setVehicleStatus(Vehicle.VehicleStatus.AVAILABLE);
             vehicleRepository.save(vehicle);
@@ -202,6 +229,16 @@ public class BookingService {
     }
 
     private BookingDto toDto(Booking booking) {
+        String payStatus = "N/A";
+        String payMethod = "N/A";
+        Long payId = null;
+        java.util.Optional<com.carrental.model.Payment> paymentOpt = paymentRepository.findByBookingBookingId(booking.getBookingId());
+        if (paymentOpt.isPresent()) {
+            payStatus = paymentOpt.get().getPaymentStatus().name();
+            payMethod = paymentOpt.get().getPaymentMethod().name();
+            payId = paymentOpt.get().getPaymentId();
+        }
+
         return BookingDto.builder()
                 .bookingId(booking.getBookingId())
                 .customerId(booking.getCustomer().getId())
@@ -221,6 +258,9 @@ public class BookingService {
                 .promoCode(booking.getPromoCode())
                 .discountAmount(booking.getDiscountAmount())
                 .createdAt(booking.getCreatedAt() != null ? booking.getCreatedAt().toString() : null)
+                .paymentStatus(payStatus)
+                .paymentMethod(payMethod)
+                .paymentId(payId)
                 .build();
     }
 }

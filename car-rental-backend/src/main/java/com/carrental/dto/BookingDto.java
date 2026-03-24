@@ -27,4 +27,9 @@ public class BookingDto {
     private String promoCode;
     private BigDecimal discountAmount;
     private String createdAt;
+    
+    // Payment details
+    private String paymentStatus;
+    private String paymentMethod;
+    private Long paymentId;
 }

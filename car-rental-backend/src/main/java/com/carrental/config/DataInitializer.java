@@ -14,7 +14,6 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
-import com.carrental.model.Notification; // Added import for Notification
 
 @Component
 public class DataInitializer implements CommandLineRunner {
@@ -216,14 +215,12 @@ public class DataInitializer implements CommandLineRunner {
         }
         
         // MANUALLY CREATE A TEST NOTIFICATION TO ENSURE BANNER WORKS
-        if (notificationRepository.count() == 0) {
-            notificationRepository.save(Notification.builder()
-                .message("🔧 TEST ALERT: Hyundai i20 requires Oil Change check soon.")
-                .type(Notification.NotificationType.MAINTENANCE_REMINDER)
-                .relativeId(0L)
-                .isRead(false)
-                .build());
-        }
+        // notificationRepository.save(Notification.builder()
+        //     .message("🔧 TEST ALERT: Hyundai i20 requires Oil Change check soon.")
+        //     .type(Notification.NotificationType.MAINTENANCE_REMINDER)
+        //     .relativeId(0L)
+        //     .isRead(false)
+        //     .build());
 
         if (!promoCodeRepository.existsByCode("WEEKLY10")) {
             promoCodeRepository.save(PromoCode.builder()

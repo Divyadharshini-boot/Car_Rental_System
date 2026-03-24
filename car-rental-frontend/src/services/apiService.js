@@ -22,6 +22,7 @@ export const bookingService = {
   getById: (id) => API.get(`/bookings/${id}`),
   getByCustomer: (customerId) => API.get(`/bookings/customer/${customerId}`),
   cancel: (id) => API.put(`/bookings/${id}/cancel`),
+  take: (id) => API.put(`/bookings/${id}/take`),
   complete: (id) => API.put(`/bookings/${id}/complete`),
   calculatePrice: (params) => API.get('/bookings/calculate-price', { params }),
   delete: (id) => API.delete(`/bookings/${id}`),
@@ -29,6 +30,7 @@ export const bookingService = {
 
 export const paymentService = {
   process: (data) => API.post('/payments', data),
+  complete: (id) => API.put(`/payments/${id}/complete`),
   getAll: () => API.get('/payments'),
   getByBooking: (bookingId) => API.get(`/payments/booking/${bookingId}`),
 };
@@ -67,4 +69,5 @@ export const reportService = {
 export const notificationService = {
   getUnread: () => API.get('/notifications/unread'),
   markAsRead: (id) => API.put(`/notifications/${id}/read`),
+  acknowledge: (id) => API.post(`/notifications/${id}/acknowledge`),
 };

@@ -67,11 +67,11 @@ public class MaintenanceService {
             
             if (today.isBefore(m.getScheduledDate())) {
                 if (!notificationRepository.existsByTypeAndRelativeId(Notification.NotificationType.MAINTENANCE_REMINDER, m.getId())) {
-                    String typeStr = m.getMaintenanceType() != null ? m.getMaintenanceType().name().replace("_", " ") : "Maintenance";
+                    String typeStr = m.getMaintenanceType() != null ? m.getMaintenanceType().name().replace("_", " ") : "Service";
+                    String vehicleName = m.getVehicle().getBrand() + " " + m.getVehicle().getModel();
                     Notification notification = Notification.builder()
-                        .message("⚠️ Upcoming " + typeStr + ": " + m.getVehicle().getBrand() + " " + m.getVehicle().getModel() + 
-                                 " is scheduled on " + m.getScheduledDate().toString() + 
-                                 ". Purpose: " + (m.getDescription() != null ? m.getDescription() : "Not specified"))
+                        .message(vehicleName + " - " + typeStr)
+                        .detail("Date: " + m.getScheduledDate() + "\nPurpose: " + (m.getDescription() != null ? m.getDescription() : "Scheduled Maintenance"))
                         .type(Notification.NotificationType.MAINTENANCE_REMINDER)
                         .relativeId(m.getId())
                         .isRead(false)
@@ -99,13 +99,12 @@ public class MaintenanceService {
             if (withinAlertWindow) {
                 if (!notificationRepository.existsByTypeAndRelativeId(
                         Notification.NotificationType.MAINTENANCE_REMINDER, m.getId())) {
-                    System.out.println(">>> AUTO-CREATING ALERT FOR: " + m.getVehicle().getBrand() + " [" + m.getId() + "]");
-                    String typeStr = m.getMaintenanceType() != null ? m.getMaintenanceType().name().replace("_", " ") : "Maintenance";
+                    System.out.println(">>> AUTO-CREATING ALERT FOR: " + m.getVehicle().getBrand() + " " + m.getVehicle().getModel() + " [" + m.getId() + "]");
+                    String typeStr = m.getMaintenanceType() != null ? m.getMaintenanceType().name().replace("_", " ") : "Service";
+                    String vehicleName = m.getVehicle().getBrand() + " " + m.getVehicle().getModel();
                     Notification notification = Notification.builder()
-                        .message("⚠️ Reminder: " + m.getVehicle().getBrand() + " " + m.getVehicle().getModel()
-                                + " is scheduled for " + typeStr + " on " + m.getScheduledDate()
-                                + ". Purpose: " + (m.getDescription() != null ? m.getDescription() : "Not specified")
-                                + ". Please update status when it begins.")
+                        .message(vehicleName + " - " + typeStr)
+                        .detail("Date: " + m.getScheduledDate() + "\nPurpose: " + (m.getDescription() != null ? m.getDescription() : "Routine Service"))
                         .type(Notification.NotificationType.MAINTENANCE_REMINDER)
                         .relativeId(m.getId())
                         .isRead(false)
@@ -126,18 +125,62 @@ public class MaintenanceService {
                     vehicle.setVehicleStatus(Vehicle.VehicleStatus.MAINTENANCE);
                     vehicleRepository.save(vehicle);
 
-                    String typeStr = m.getMaintenanceType() != null ? m.getMaintenanceType().name().replace("_", " ") : "Maintenance";
                     Notification notification = Notification.builder()
-                        .message("🔧 System Auto-Update: " + m.getVehicle().getBrand() + " " + m.getVehicle().getModel()
-                                + " scheduled " + typeStr + " date (" + m.getScheduledDate() + ") has passed. Status changed to UNDER MAINTENANCE.")
+                        .message("🔧 Maintenance Active: " + m.getVehicle().getBrand() + " " + m.getVehicle().getModel())
                         .type(Notification.NotificationType.SYSTEM_ALERT)
                         .relativeId(m.getId())
                         .isRead(false)
                         .build();
                     notificationRepository.save(notification);
+                    
+                    // Remove ongoing reminder as it's now active
+                    notificationRepository.deleteAll(notificationRepository.findByTypeAndRelativeId(
+                        Notification.NotificationType.MAINTENANCE_REMINDER, m.getId()));
                 }
             }
         }
+    }
+
+    @Transactional
+    public void handleVehicleStatusChange(Long vehicleId, Vehicle.VehicleStatus newStatus) {
+        if (newStatus == Vehicle.VehicleStatus.MAINTENANCE) {
+            maintenanceRepository.findByVehicleVehicleId(vehicleId).stream()
+                .filter(m -> m.getStatus() == Maintenance.MaintenanceStatus.SCHEDULED)
+                .findFirst()
+                .ifPresent(m -> {
+                    notificationRepository.deleteAll(notificationRepository.findByTypeAndRelativeId(
+                        Notification.NotificationType.MAINTENANCE_REMINDER, m.getId()));
+                    m.setStatus(Maintenance.MaintenanceStatus.SCHEDULED);
+                    maintenanceRepository.save(m);
+                });
+        } else if (newStatus == Vehicle.VehicleStatus.AVAILABLE) {
+            maintenanceRepository.findByVehicleVehicleId(vehicleId).stream()
+                .filter(m -> m.getStatus() == Maintenance.MaintenanceStatus.SCHEDULED || m.getStatus() == Maintenance.MaintenanceStatus.IN_PROGRESS)
+                .findFirst()
+                .ifPresent(m -> {
+                    m.setStatus(Maintenance.MaintenanceStatus.COMPLETED);
+                    m.setCompletedDate(LocalDate.now());
+                    maintenanceRepository.save(m);
+                });
+        }
+    }
+
+    @Transactional
+    public void acknowledgeMaintenance(Long maintenanceId) {
+        Maintenance m = maintenanceRepository.findById(maintenanceId).orElse(null);
+        
+        if (m != null) {
+            Vehicle v = m.getVehicle();
+            v.setVehicleStatus(Vehicle.VehicleStatus.MAINTENANCE);
+            vehicleRepository.save(v);
+            
+            m.setStatus(Maintenance.MaintenanceStatus.IN_PROGRESS);
+            maintenanceRepository.save(m);
+        }
+        
+        // Always cleanup notification so it doesn't get stuck
+        notificationRepository.deleteAll(notificationRepository.findByTypeAndRelativeId(
+            Notification.NotificationType.MAINTENANCE_REMINDER, maintenanceId));
     }
 
 

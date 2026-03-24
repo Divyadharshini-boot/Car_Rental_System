@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { bookingService, customerService } from '../services/apiService';
 import dashboardBg from '../assets/dashboard-bg.png';
@@ -7,7 +7,8 @@ import dashboardBg from '../assets/dashboard-bg.png';
 const UserDashboard = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState('profile');
+  const location = useLocation();
+  const [activeTab, setActiveTab] = useState(location.state?.activeTab || 'profile');
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [cancellingId, setCancellingId] = useState(null);
@@ -62,9 +63,9 @@ const UserDashboard = () => {
     if (user?.userId) {
       bookingService.getByCustomer(user.userId)
         .then(res => setBookings(res.data))
-        .catch(() => {})
+        .catch(() => { })
         .finally(() => setLoading(false));
-      
+
       customerService.getById(user.userId)
         .then(res => {
           const fetchedUser = res.data;
@@ -126,6 +127,7 @@ const UserDashboard = () => {
   const statusBadge = (status) => {
     const styles = {
       BOOKED: 'text-emerald-400 bg-emerald-400/10 border-emerald-400/30',
+      ACTIVE: 'text-orange-400 bg-orange-400/10 border-orange-400/30',
       COMPLETED: 'text-blue-400 bg-blue-400/10 border-blue-400/30',
       CANCELLED: 'text-red-400 bg-red-400/10 border-red-400/30',
     };
@@ -371,7 +373,7 @@ const UserDashboard = () => {
           transform: translateY(-3px);
           box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
           border-color: rgba(196, 214, 0, 0.3);
-        }
+        }    
 
         .deposit-badge {
           background: linear-gradient(135deg, rgba(196, 214, 0, 0.08), rgba(196, 214, 0, 0.02));
@@ -385,7 +387,7 @@ const UserDashboard = () => {
       `}</style>
 
       <div className="min-h-screen bg-transparent pt-24 pb-16 relative">
-        <div 
+        <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed z-0"
           style={{ backgroundImage: `url(${dashboardBg})` }}
         >
@@ -404,13 +406,13 @@ const UserDashboard = () => {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col md:flex-row gap-8">
-            
+
             {/* Sidebar */}
             <div className="w-full md:w-80 flex-shrink-0 dash-fade-left">
               <div className="sidebar-card bg-white/95 backdrop-blur-xl border border-white/20 shadow-2xl rounded-3xl overflow-hidden">
                 {/* Profile pic in sidebar */}
                 <div className="bg-gradient-to-b from-gray-50 to-white p-8 text-center flex flex-col items-center justify-center border-b border-gray-100/50">
-                  <div 
+                  <div
                     className="profile-avatar w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center text-5xl font-bold text-white shadow-xl mb-4 overflow-hidden cursor-pointer ring-4 ring-white"
                     onClick={() => profileInputRef.current?.click()}
                   >
@@ -423,16 +425,16 @@ const UserDashboard = () => {
                       <span className="text-2xl">📸</span>
                       <span className="text-white text-[10px] font-bold uppercase tracking-wider">Upload</span>
                     </div>
-                    <input 
+                    <input
                       ref={profileInputRef}
-                      type="file" className="hidden" accept=".png,.jpeg,.jpg" 
-                      onChange={(e) => handleFileChange(e, setProfilePic)} 
+                      type="file" className="hidden" accept=".png,.jpeg,.jpg"
+                      onChange={(e) => handleFileChange(e, setProfilePic)}
                     />
                   </div>
                   <h2 className="text-2xl font-extrabold text-gray-900">{user?.name}</h2>
                   <p className="text-xs text-gray-400 mt-1 font-medium">{user?.email}</p>
                 </div>
-                
+
 
 
                 <div className="flex flex-col pb-2">
@@ -448,7 +450,7 @@ const UserDashboard = () => {
                     </button>
                   ))}
                   <div className="border-t border-gray-100 my-2" />
-                  <button 
+                  <button
                     onClick={handleLogout}
                     className="sidebar-btn flex items-center space-x-3 px-6 py-4 text-left"
                   >
@@ -461,7 +463,7 @@ const UserDashboard = () => {
 
             {/* Main Content */}
             <div className="flex-1 content-card bg-white/95 backdrop-blur-xl border border-white/20 shadow-2xl rounded-3xl p-8 dash-fade-right">
-              
+
               {/* =========== PROFILE TAB =========== */}
               {activeTab === 'profile' && (
                 <div className="dash-scale-in">
@@ -494,7 +496,7 @@ const UserDashboard = () => {
                   <div className="flex flex-col lg:flex-row gap-8 mb-10">
                     {/* Big Avatar */}
                     <div className="flex flex-col items-center flex-shrink-0 dash-fade-up-1">
-                      <div 
+                      <div
                         className="profile-avatar w-44 h-44 rounded-3xl bg-gradient-to-br from-gray-500 to-gray-700 flex items-center justify-center text-7xl font-bold text-white shadow-2xl overflow-hidden cursor-pointer"
                         onClick={() => profileInputRef.current?.click()}
                         onDragOver={(e) => { e.preventDefault(); setDragOver('profile'); }}
@@ -536,7 +538,7 @@ const UserDashboard = () => {
                           </label>
                           <input type="text" value={profileForm.name}
                             disabled={!isEditing}
-                            onChange={e => setProfileForm(p => ({...p, name: e.target.value}))}
+                            onChange={e => setProfileForm(p => ({ ...p, name: e.target.value }))}
                             className={`w-full px-4 py-3.5 rounded-xl border-2 ${isEditing ? 'border-gray-200 text-gray-900 bg-white focus:border-[#c4d600] focus:ring-2 focus:ring-[#c4d600]/20' : 'border-transparent bg-gray-50 text-gray-700 cursor-default'} transition-all text-base font-bold outline-none`} />
                         </div>
                         <div className="profile-field dash-fade-up-2">
@@ -556,7 +558,7 @@ const UserDashboard = () => {
                           </label>
                           <input type="tel" value={profileForm.phone}
                             disabled={!isEditing}
-                            onChange={e => setProfileForm(p => ({...p, phone: e.target.value}))}
+                            onChange={e => setProfileForm(p => ({ ...p, phone: e.target.value }))}
                             placeholder="Enter your phone number"
                             className={`w-full px-4 py-3.5 rounded-xl border-2 ${isEditing ? 'border-gray-200 text-gray-900 bg-white focus:border-[#c4d600] focus:ring-2 focus:ring-[#c4d600]/20' : 'border-transparent bg-gray-50 text-gray-700 cursor-default'} transition-all text-base font-bold outline-none`} />
                         </div>
@@ -566,7 +568,7 @@ const UserDashboard = () => {
                           </label>
                           <input type="date" value={profileForm.dob}
                             disabled={!isEditing}
-                            onChange={e => setProfileForm(p => ({...p, dob: e.target.value}))}
+                            onChange={e => setProfileForm(p => ({ ...p, dob: e.target.value }))}
                             className={`w-full px-4 py-3.5 rounded-xl border-2 ${isEditing ? 'border-gray-200 text-gray-900 bg-white focus:border-[#c4d600] focus:ring-2 focus:ring-[#c4d600]/20' : 'border-transparent bg-gray-50 text-gray-700 cursor-default'} transition-all text-base font-bold outline-none`} />
                         </div>
                       </div>
@@ -712,7 +714,7 @@ const UserDashboard = () => {
                   ) : (
                     <div className="space-y-4">
                       {bookings.map((booking, i) => (
-                        <div key={booking.bookingId} 
+                        <div key={booking.bookingId}
                           className="booking-card bg-white border-2 border-gray-100 rounded-2xl p-5 hover:shadow-md"
                           style={{ animation: `fadeInUp 0.4s ease-out ${i * 0.08}s both` }}
                         >
@@ -722,7 +724,7 @@ const UserDashboard = () => {
                                 <h3 className="text-lg font-bold text-gray-900">
                                   {booking.vehicleBrand} {booking.vehicleModel}
                                 </h3>
-                                <span className={statusBadge(booking.bookingStatus)}>{booking.bookingStatus}</span>
+                                <span className={statusBadge(booking.bookingStatus)}>{booking.bookingStatus === 'ACTIVE' ? 'CAR TAKEN' : booking.bookingStatus}</span>
                               </div>
                               <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-gray-600">
                                 <span className="flex items-center gap-1">📅 {booking.pickupDate} to {booking.dropDate}</span>

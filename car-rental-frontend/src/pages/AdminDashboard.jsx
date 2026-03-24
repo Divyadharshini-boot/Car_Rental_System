@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { dashboardService, vehicleService, bookingService, customerService, maintenanceService, reportService, notificationService } from '../services/apiService';
+import { dashboardService, vehicleService, bookingService, customerService, maintenanceService, reportService, notificationService, paymentService } from '../services/apiService';
 
 const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState('overview');
@@ -9,6 +9,7 @@ const AdminDashboard = () => {
   const [customers, setCustomers] = useState([]);
   const [maintenanceRecords, setMaintenanceRecords] = useState([]);
   const [notifications, setNotifications] = useState([]);
+  const [selectedNotification, setSelectedNotification] = useState(null);
   const [lastNotificationCount, setLastNotificationCount] = useState(0);
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -41,12 +42,8 @@ const AdminDashboard = () => {
   }, []);
 
   useEffect(() => {
-    if (notifications.length > lastNotificationCount) {
-      const newCount = notifications.length - lastNotificationCount;
-      window.alert(`🔔 Alert: You have ${newCount} new maintenance or system notification(s)!`);
-    }
     setLastNotificationCount(notifications.length);
-  }, [notifications, lastNotificationCount]);
+  }, [notifications]);
 
   const loadData = async (showLoading = true) => {
     if (showLoading) setLoading(true);
@@ -92,11 +89,37 @@ const AdminDashboard = () => {
     try { await vehicleService.delete(id); loadData(); } catch { alert('Failed to delete vehicle'); }
   };
 
+  const handleTakeCar = async (id) => {
+    try { 
+      await bookingService.take(id); 
+      loadData(); 
+      setToastMessage('Car marked as taken! 🚗'); 
+      setTimeout(() => setToastMessage(''), 4000); 
+    } catch { alert('Failed to pick up car'); }
+  };
+
   const handleCompleteBooking = async (id) => {
-    try { await bookingService.complete(id); loadData(); } catch { alert('Failed to complete booking'); }
+    try { 
+      await bookingService.complete(id); 
+      loadData(); 
+      setToastMessage('Car returned successfully! ✅'); 
+      setTimeout(() => setToastMessage(''), 4000); 
+    } catch { alert('Failed to complete booking'); }
   };
   const handleCancelBooking = async (id) => {
     try { await bookingService.cancel(id); loadData(); } catch { alert('Failed to cancel booking'); }
+  };
+
+  const handleCompletePayment = async (paymentId) => {
+    if (!paymentId) return;
+    try {
+      await paymentService.complete(paymentId);
+      setToastMessage('Payment marked as COMPLETED! 💳');
+      loadData(false);
+      setTimeout(() => setToastMessage(''), 4000);
+    } catch {
+      alert('Failed to update payment status');
+    }
   };
 
   const handleDeleteBooking = async (id) => {
@@ -171,7 +194,6 @@ const AdminDashboard = () => {
     { id: 'bookings', label: 'Bookings', icon: '📅' }, { id: 'customers', label: 'Customers', icon: '👥' },
     { id: 'maintenance', label: 'Maintenance', icon: '🔧' },
     { id: 'reports', label: 'Reports', icon: '📈' },
-    { id: 'alerts', label: `Alerts${notifications.length > 0 ? ` (${notifications.length})` : ''}`, icon: '🔔' },
   ];
 
   if (loading) return <div className="min-h-screen flex items-center justify-center bg-dark-950"><div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-500" /></div>;
@@ -202,21 +224,161 @@ const AdminDashboard = () => {
         
         {/* Maintenance Alert Top Banner */}
         {notifications.filter(n => n.type === 'MAINTENANCE_REMINDER').length > 0 && (
-          <div className="mb-6 space-y-2">
-            {notifications.filter(n => n.type === 'MAINTENANCE_REMINDER').map(n => (
-              <div key={n.id} className="bg-orange-500/10 border-l-4 border-orange-500 p-4 rounded-r-xl shadow-lg flex justify-between items-center backdrop-blur-md">
-                <div className="flex items-center">
-                  <span className="text-xl mr-3 filter drop-shadow-[0_0_8px_rgba(249,115,22,0.5)]">⚠️</span>
-                  <div>
-                    <p className="text-sm font-bold text-orange-400">Upcoming Maintenance Alert</p>
-                    <p className="text-xs text-orange-200/70">{n.message}</p>
+          <div className="mb-6 animate-slide-down space-y-3">
+            {notifications.filter(n => n.type === 'MAINTENANCE_REMINDER').map(n => {
+              // Parse vehicle name and type from message: "Brand Model - TYPE"
+              const msgParts = n.message ? n.message.split(' - ') : [];
+              const vehicleNameBanner = msgParts.slice(0, msgParts.length - 1).join(' - ') || n.message || 'Vehicle';
+              const maintTypeBanner = msgParts[msgParts.length - 1] || 'Maintenance';
+              return (
+                <div 
+                  key={n.id} 
+                  className="bg-orange-500/10 border border-orange-500/30 p-4 rounded-2xl shadow-xl flex justify-between items-center backdrop-blur-md group"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 font-bold border border-orange-500/20 ring-4 ring-orange-500/5">
+                      ⚠
+                    </div>
+                    <div>
+                      <p className="text-sm font-black text-orange-400 uppercase tracking-tight">
+                        🚗 {vehicleNameBanner} &mdash; <span className="text-white">{maintTypeBanner}</span>
+                      </p>
+                      <p className="text-[10px] text-orange-200/50 font-bold uppercase tracking-widest mt-0.5">Upcoming Maintenance Alert</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-6">
+                    <button 
+                      onClick={() => setSelectedNotification(n)}
+                      className="flex flex-col items-center gap-1 group/btn"
+                    >
+                      <span className="text-[10px] font-black text-orange-500 uppercase tracking-widest group-hover/btn:text-white transition-colors">Click to View</span>
+                      <div className="h-0.5 w-8 bg-orange-500/30 group-hover/btn:w-12 group-hover/btn:bg-white transition-all duration-300"></div>
+                    </button>
+                    <div className="h-8 w-px bg-orange-500/20"></div>
+                    <button 
+                      onClick={async () => {
+                        try {
+                          await notificationService.markAsRead(n.id);
+                          setNotifications(prev => prev.filter(x => x.id !== n.id));
+                        } catch { alert('Failed to dismiss alert'); }
+                      }} 
+                      className="text-dark-500 hover:text-white transition-colors"
+                    >
+                      <span className="text-xl font-light">✕</span>
+                    </button>
                   </div>
                 </div>
-                <button onClick={() => handleMarkAsRead(n.id)} className="text-orange-400 hover:text-orange-300 font-bold text-xs uppercase transition-colors">Dismiss</button>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
+
+        {/* Selected Notification Detail Modal */}
+        {selectedNotification && (() => {
+          // Parse message: "Brand Model - MAINTENANCE TYPE"
+          const msgParts = selectedNotification.message ? selectedNotification.message.split(' - ') : [];
+          const vehicleName = msgParts.slice(0, msgParts.length - 1).join(' - ') || selectedNotification.message || 'Vehicle';
+          const maintType = msgParts[msgParts.length - 1] || 'Maintenance';
+
+          // Parse detail: "Date: 2026-03-21\nPurpose: tire rotation is needed"
+          let scheduledDate = '';
+          let purpose = '';
+          if (selectedNotification.detail) {
+            selectedNotification.detail.split('\n').forEach(line => {
+              if (line.startsWith('Date:')) scheduledDate = line.replace('Date:', '').trim();
+              else if (line.startsWith('Purpose:')) purpose = line.replace('Purpose:', '').trim();
+              // Also handle alternate format from auto-scheduler
+              else if (!scheduledDate && line.includes(' on ')) {
+                const dateMatch = line.match(/(\d{4}-\d{2}-\d{2})/);
+                if (dateMatch) scheduledDate = dateMatch[1];
+              }
+              if (!purpose && line.includes('Purpose:')) purpose = line.split('Purpose:')[1]?.trim();
+            });
+          }
+
+          return (
+            <div className="fixed inset-0 z-[60] flex items-center justify-center bg-dark-950/95 backdrop-blur-2xl p-4">
+              <div className="bg-dark-900 border border-dark-800 rounded-[2.5rem] p-10 w-full max-w-xl shadow-full-glow overflow-hidden relative">
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 via-primary-500 to-indigo-500"></div>
+                
+                <div className="flex justify-between items-center mb-8">
+                  <div className="h-14 w-14 rounded-2xl bg-orange-500/10 flex items-center justify-center text-3xl shadow-inner border border-orange-500/20">
+                    🚨
+                  </div>
+                  <button onClick={() => setSelectedNotification(null)} className="h-12 w-12 rounded-full border border-dark-800 flex items-center justify-center text-dark-500 hover:text-white hover:bg-dark-800 transition-all">✕</button>
+                </div>
+
+                <label className="text-[10px] font-black text-orange-500 uppercase tracking-[0.4em] mb-6 block opacity-80">
+                  <span className="mr-2">⚠️</span> Upcoming Maintenance Alert
+                </label>
+
+                {/* Step-by-step info cards */}
+                <div className="space-y-3">
+                  {/* Step 1 - Vehicle Name */}
+                  <div className="flex items-start gap-4 bg-dark-800/50 border border-dark-700/50 p-4 rounded-2xl">
+                    <div className="w-7 h-7 rounded-full bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-xs font-black text-orange-400 flex-shrink-0 mt-0.5">1</div>
+                    <div className="flex-1">
+                      <p className="text-[10px] font-black text-dark-400 uppercase tracking-widest mb-1">Vehicle Name</p>
+                      <p className="text-base font-black text-white">🚗 {vehicleName}</p>
+                    </div>
+                  </div>
+
+                  {/* Step 2 - Maintenance Type */}
+                  <div className="flex items-start gap-4 bg-dark-800/50 border border-dark-700/50 p-4 rounded-2xl">
+                    <div className="w-7 h-7 rounded-full bg-primary-500/20 border border-primary-500/40 flex items-center justify-center text-xs font-black text-primary-400 flex-shrink-0 mt-0.5">2</div>
+                    <div className="flex-1">
+                      <p className="text-[10px] font-black text-dark-400 uppercase tracking-widest mb-1">Maintenance Type</p>
+                      <p className="text-base font-black text-primary-400">🔧 {maintType}</p>
+                    </div>
+                  </div>
+
+                  {/* Step 3 - Scheduled Date */}
+                  {scheduledDate && (
+                    <div className="flex items-start gap-4 bg-dark-800/50 border border-dark-700/50 p-4 rounded-2xl">
+                      <div className="w-7 h-7 rounded-full bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-xs font-black text-blue-400 flex-shrink-0 mt-0.5">3</div>
+                      <div className="flex-1">
+                        <p className="text-[10px] font-black text-dark-400 uppercase tracking-widest mb-1">Scheduled Date</p>
+                        <p className="text-base font-black text-blue-300">📅 {scheduledDate}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Step 4 - Description / Purpose */}
+                  {purpose && (
+                    <div className="flex items-start gap-4 bg-dark-800/50 border border-dark-700/50 p-4 rounded-2xl">
+                      <div className="w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xs font-black text-emerald-400 flex-shrink-0 mt-0.5">{scheduledDate ? '4' : '3'}</div>
+                      <div className="flex-1">
+                        <p className="text-[10px] font-black text-dark-400 uppercase tracking-widest mb-1">Description / Purpose</p>
+                        <p className="text-sm font-bold text-dark-200 italic">📝 {purpose}</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex flex-col items-center gap-4 pt-7">
+                  <button 
+                    onClick={async () => { 
+                      try {
+                        await notificationService.acknowledge(selectedNotification.id);
+                        setNotifications(prev => prev.filter(nn => nn.id !== selectedNotification.id));
+                        setToastMessage('Vehicle moved to MAINTENANCE status. 🔧');
+                        setSelectedNotification(null);
+                        loadData();
+                        setTimeout(() => setToastMessage(''), 4000);
+                      } catch (err) { alert('Failed to acknowledge maintenance'); }
+                    }} 
+                    className="w-full bg-white text-dark-950 hover:bg-orange-500 hover:text-white font-black py-5 rounded-2xl shadow-xl transition-all uppercase tracking-widest text-xs flex items-center justify-center gap-2 group/main"
+                  >
+                    <span>Mark as Read &amp; Dismiss</span>
+                    <span className="group-hover/main:translate-x-1 transition-transform">→</span>
+                  </button>
+                  <button onClick={() => setSelectedNotification(null)} className="text-dark-500 hover:text-white font-black uppercase tracking-widest text-[10px] py-2">Skip for now</button>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Overview */}
         {activeTab === 'overview' && stats && (
@@ -333,6 +495,7 @@ const AdminDashboard = () => {
                     <th className="text-left p-4 text-xs font-bold text-dark-400 uppercase">Total</th>
                     <th className="text-left p-4 text-xs font-bold text-dark-400 uppercase">Addons</th>
                     <th className="text-left p-4 text-xs font-bold text-dark-400 uppercase">Status</th>
+                    <th className="text-left p-4 text-xs font-bold text-dark-400 uppercase">Payment</th>
                     <th className="text-right p-4 text-xs font-bold text-dark-400 uppercase">Actions</th>
                   </tr>
                 </thead>
@@ -345,13 +508,25 @@ const AdminDashboard = () => {
                       <td className="p-4 text-dark-400 font-medium text-xs">{b.pickupDate}<br />→ {b.dropDate}</td>
                       <td className="p-4"><p className="text-primary-400 font-bold">₹{b.totalPrice}</p>{b.promoCode && <p className="text-xs text-emerald-400">🎟️ {b.promoCode} (-₹{b.discountAmount})</p>}</td>
                       <td className="p-4 text-xs text-dark-400">{[b.insurance && '🛡️', b.gps && '📍', b.childSeat && '👶'].filter(Boolean).join(' ') || '—'}</td>
-                      <td className="p-4"><span className={`px-2 py-1 rounded-full text-xs font-bold ${b.bookingStatus === 'BOOKED' ? 'text-emerald-400 bg-emerald-400/10' : b.bookingStatus === 'COMPLETED' ? 'text-blue-400 bg-blue-400/10' : 'text-red-400 bg-red-400/10'}`}>{b.bookingStatus}</span></td>
+                      <td className="p-4"><span className={`px-2 py-1 rounded-full text-xs font-bold ${b.bookingStatus === 'BOOKED' ? 'text-emerald-400 bg-emerald-400/10' : b.bookingStatus === 'ACTIVE' ? 'text-orange-400 bg-orange-400/10' : b.bookingStatus === 'COMPLETED' ? 'text-blue-400 bg-blue-400/10' : 'text-red-400 bg-red-400/10'}`}>{b.bookingStatus === 'ACTIVE' ? 'CAR TAKEN' : b.bookingStatus}</span></td>
+                      <td className="p-4">
+                        <div className="flex flex-col gap-1 items-start">
+                          <span className={`px-2 py-1 rounded-sm text-[10px] font-black uppercase tracking-widest ${b.paymentStatus === 'COMPLETED' ? 'text-emerald-400 bg-emerald-400/10' : b.paymentStatus === 'PENDING' ? 'text-orange-400 bg-orange-400/10' : 'text-dark-400 bg-dark-800'}`}>
+                            {b.paymentStatus || 'N/A'}
+                          </span>
+                          <span className="text-[10px] font-bold text-dark-500 uppercase">{b.paymentMethod || 'N/A'}</span>
+                          {b.paymentStatus === 'PENDING' && (
+                            <button onClick={() => handleCompletePayment(b.paymentId)} className="mt-1 text-emerald-400 hover:text-white bg-emerald-400/10 hover:bg-emerald-500 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded transition-colors shadow-lg">Mark Paid</button>
+                          )}
+                        </div>
+                      </td>
                       <td className="p-4 text-right">
                         <div className="flex justify-end gap-2">
-                          {b.bookingStatus === 'BOOKED' && (
+                          {/* Removed Car Tooked and Cancel buttons per request */}
+
+                          {b.bookingStatus === 'ACTIVE' && (
                             <>
-                              <button onClick={() => handleCompleteBooking(b.bookingId)} className="text-emerald-400 hover:text-emerald-300 text-xs font-bold bg-emerald-400/5 px-2 py-1 rounded">Complete</button>
-                              <button onClick={() => handleCancelBooking(b.bookingId)} className="text-red-400 hover:text-red-300 text-xs font-bold bg-red-400/5 px-2 py-1 rounded">Cancel</button>
+                              <button onClick={() => handleCompleteBooking(b.bookingId)} className="text-emerald-400 hover:text-emerald-300 text-xs font-bold bg-emerald-400/5 px-2 py-1 rounded whitespace-nowrap">Returned</button>
                             </>
                           )}
                           <button onClick={() => handleDeleteBooking(b.bookingId)} className="text-dark-500 hover:text-red-400 text-xs font-bold p-1" title="Delete Permanent">🗑️</button>
@@ -516,39 +691,7 @@ const AdminDashboard = () => {
           </div>
         )}
 
-        {/* Alerts Tab */}
-        {activeTab === 'alerts' && (
-          <div className="animate-fade-in">
-            <h2 className="text-xl font-bold text-white mb-6 uppercase tracking-tight">System Notifications</h2>
-            {notifications.length > 0 ? (
-              <div className="grid grid-cols-1 gap-4">
-                {notifications.map(n => (
-                  <div key={n.id} className="p-6 rounded-2xl border border-dark-800 bg-dark-900 flex items-center justify-between transition-all shadow-xl hover:border-dark-700 group">
-                    <div className="flex items-center gap-5">
-                      <div className={`p-4 rounded-xl shadow-inner ${n.type === 'MAINTENANCE_REMINDER' ? 'bg-orange-500/10 text-orange-400' : 'bg-blue-500/10 text-blue-400'}`}>
-                        {n.type === 'MAINTENANCE_REMINDER' ? '🔧' : '🔔'}
-                      </div>
-                      <div>
-                        <p className="font-bold text-white text-lg tracking-tight group-hover:text-primary-400 transition-colors">{n.message}</p>
-                        <div className="flex items-center gap-4 mt-2">
-                          <span className="text-[10px] font-black uppercase tracking-widest bg-dark-800 text-dark-400 px-3 py-1 rounded-md border border-dark-700">{n.type?.replace(/_/g, ' ')}</span>
-                          <p className="text-[10px] text-dark-500 font-bold uppercase tracking-widest">{new Date(n.createdAt).toLocaleTimeString()}</p>
-                        </div>
-                      </div>
-                    </div>
-                    <button onClick={() => handleMarkAsRead(n.id)} className="text-xs font-black text-primary-400 hover:text-white bg-primary-500/10 hover:bg-primary-500 px-6 py-2.5 rounded-xl transition-all uppercase tracking-widest">Mark Clean</button>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="bg-dark-900 border border-dark-800 rounded-3xl p-24 text-center shadow-2xl">
-                <div className="text-6xl mb-6 filter drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">🌌</div>
-                <h3 className="text-2xl font-black text-white uppercase tracking-tighter">Sky is Clear</h3>
-                <p className="text-dark-500 font-bold mt-3 uppercase tracking-widest text-xs">No active alerts at the moment</p>
-              </div>
-            )}
-          </div>
-        )}
+        {/* Alerts Tab Removed as per request */}
       </div>
     </div>
   );

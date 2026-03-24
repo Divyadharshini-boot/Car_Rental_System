@@ -20,6 +20,9 @@ public class Notification {
     @Column(nullable = false)
     private String message;
 
+    @Column(columnDefinition = "TEXT")
+    private String detail;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private NotificationType type;

@@ -6,6 +6,7 @@ import com.carrental.model.User;
 import com.carrental.model.Vehicle;
 import com.carrental.repository.BookingRepository;
 import com.carrental.repository.UserRepository;
+import com.carrental.repository.PaymentRepository;
 import com.carrental.repository.VehicleRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,11 +27,14 @@ public class DashboardService {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private PaymentRepository paymentRepository;
+
     public DashboardStats getStats() {
         long totalVehicles = vehicleRepository.count();
         long totalBookings = bookingRepository.count();
         long activeRentals = bookingRepository.countByBookingStatus(Booking.BookingStatus.BOOKED);
-        BigDecimal totalRevenue = bookingRepository.getTotalRevenue();
+        BigDecimal totalRevenue = paymentRepository.getTotalRevenue();
         long totalCustomers = userRepository.countByRole(User.Role.CUSTOMER);
         long availableVehicles = vehicleRepository.countByVehicleStatus(Vehicle.VehicleStatus.AVAILABLE);
 

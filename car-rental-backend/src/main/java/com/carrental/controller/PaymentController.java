@@ -38,4 +38,13 @@ public class PaymentController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    @PutMapping("/{paymentId}/complete")
+    public ResponseEntity<?> completePayment(@PathVariable Long paymentId) {
+        try {
+            return ResponseEntity.ok(paymentService.completePayment(paymentId));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
+    }
 }

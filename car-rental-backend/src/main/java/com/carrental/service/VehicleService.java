@@ -16,6 +16,9 @@ public class VehicleService {
     @Autowired
     private VehicleRepository vehicleRepository;
 
+    @Autowired
+    private MaintenanceService maintenanceService;
+
     public List<VehicleDto> getAllVehicles() {
         return vehicleRepository.findAll().stream()
                 .map(this::toDto)
@@ -62,7 +65,12 @@ public class VehicleService {
         if (dto.getLocationBranch() != null) vehicle.setLocationBranch(dto.getLocationBranch());
 
         if (dto.getVehicleStatus() != null && !dto.getVehicleStatus().trim().isEmpty()) {
-            vehicle.setVehicleStatus(Vehicle.VehicleStatus.valueOf(dto.getVehicleStatus()));
+            Vehicle.VehicleStatus oldStatus = vehicle.getVehicleStatus();
+            Vehicle.VehicleStatus newStatus = Vehicle.VehicleStatus.valueOf(dto.getVehicleStatus());
+            if (oldStatus != newStatus) {
+                vehicle.setVehicleStatus(newStatus);
+                maintenanceService.handleVehicleStatusChange(id, newStatus);
+            }
         }
 
         vehicle = vehicleRepository.save(vehicle);

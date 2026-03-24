@@ -58,6 +58,15 @@ public class BookingController {
         }
     }
 
+    @PutMapping("/{id}/take")
+    public ResponseEntity<?> takeCar(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(bookingService.takeCar(id));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
+    }
+
     @PutMapping("/{id}/complete")
     public ResponseEntity<?> completeBooking(@PathVariable Long id) {
         try {
